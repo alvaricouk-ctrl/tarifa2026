@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tarifa Nutrición Infantil · Abril 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --text:  #1a2340;
+    --muted: #6b7a9e;
+    --blue:  #2563eb;
+    --cyan:  #0891b2;
+    --amber: #d97706;
+    --rose:  #e11d48;
+    --green: #059669;
+  }
+
+  html, body {
+    min-height: 100%;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── Rich colourful background ── */
+  body {
+    background:
+      radial-gradient(ellipse 70% 55% at 5%  -5%,  #bfdbfe 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 95% 105%,  #a7f3d0 0%, transparent 55%),
+      radial-gradient(ellipse 55% 45% at 85%  5%,  #fde68a 0%, transparent 50%),
+      radial-gradient(ellipse 50% 40% at 15% 95%,  #fbc2eb 0%, transparent 50%),
+      #e8f0fe;
+  }
+
+  /* ── Dot-pattern overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(37,99,235,0.12) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Floating blobs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .55;
+  }
+  .orb-1 { width: 520px; height: 520px; background: #93c5fd; top: -180px; left: -140px; }
+  .orb-2 { width: 420px; height: 420px; background: #6ee7b7; bottom: -120px; right: -100px; }
+
+  /* ── Layout ── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 24px 80px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(217,119,6,0.13);
+    border: 1.5px solid rgba(217,119,6,0.35);
+    border-radius: 99px;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 18px;
+  }
+
+  .header-badge span {
+    display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; background: #d97706;
+    animation: pulse 2s infinite;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(30px, 5.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #1a2340;
+  }
+
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #2563eb 0%, #06b6d4 60%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Search ── */
+  .search-wrap {
+    width: 100%;
+    max-width: 680px;
+    animation: fadeUp 0.6s 0.15s ease both;
+    margin-bottom: 36px;
+  }
+
+  .search-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 20px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color 0.25s;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 20px 56px;
+    background: #ffffff;
+    border: 2px solid rgba(37,99,235,0.18);
+    border-radius: 18px;
+    color: #1a2340;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    -webkit-appearance: none;
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10), 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .search-input::placeholder { color: #c7d2e7; font-weight: 400; }
+
+  .search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 5px rgba(37,99,235,0.12), 0 8px 32px rgba(37,99,235,0.14);
+  }
+
+  .search-input:focus + .search-icon,
+  .search-box:focus-within .search-icon { color: #2563eb; }
+
+  .clear-btn {
+    position: absolute;
+    right: 18px;
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    color: #94a3b8;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    opacity: 0; pointer-events: none;
+  }
+  .clear-btn.visible { opacity: 1; pointer-events: auto; }
+  .clear-btn:hover { background: #e11d48; color: #fff; border-color: #e11d48; }
+
+  .results-meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 20px;
+  }
+  .results-meta strong { color: #2563eb; font-weight: 700; }
+
+  /* ── Cards grid ── */
+  #results {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* ── Product Card ── */
+  .card {
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    animation: cardIn 0.35s ease both;
+    transition: transform 0.22s, box-shadow 0.22s;
+    box-shadow: 0 4px 20px rgba(30,60,120,0.08), 0 1px 4px rgba(0,0,0,0.05);
+    border: none;
+    /* coloured left accent set per-card via inline style */
+    border-left: 5px solid #2563eb;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 52px rgba(30,60,120,0.14), 0 4px 8px rgba(0,0,0,0.06);
+  }
+
+  /* ── Card header ── */
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px 16px 22px;
+    gap: 16px;
+    background: linear-gradient(110deg, #f0f6ff 0%, #ffffff 70%);
+    border-bottom: 1.5px solid #eef2fb;
+  }
+
+  .card-title-group { flex: 1; min-width: 0; }
+
+  .card-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 7px;
+    margin-bottom: 9px;
+  }
+
+  .card-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 700;
+    color: #1a2340;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .card-gama {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #7c8db5;
+    font-weight: 400;
+  }
+
+  /* PVPR block */
+  .card-pvpr {
+    flex-shrink: 0;
+    text-align: right;
+    background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+    border-radius: 14px;
+    padding: 12px 18px;
+    color: #fff;
+    min-width: 110px;
+  }
+
+  .pvpr-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 2px;
+  }
+
+  .pvpr-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .pvpr-value span { font-size: 13px; font-weight: 500; opacity: .7; }
+
+  /* ── Prices row ── */
+  .prices-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .price-cell {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    position: relative;
+  }
+
+  .price-cell + .price-cell::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 1.5px;
+    background: #eef2fb;
+  }
+
+  .price-pvl  { background: #f8faff; }
+  .price-neto { background: #f0fdf9; }
+  .price-b2b  { background: #fffbeb; }
+
+  .price-cell-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 1px;
+  }
+
+  .price-cell-value {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .price-cell-note {
+    font-size: 11px;
+    color: #b0bcd4;
+    font-weight: 400;
+  }
+
+  .price-pvl  .price-cell-value { color: #334155; }
+  .price-neto .price-cell-value { color: #059669; }
+  .price-b2b  .price-cell-value { color: #d97706; }
+
+  /* ── Details grid ── */
+  .card-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1.5px solid #eef2fb;
+  }
+
+  .detail-cell {
+    background: #f8faff;
+    padding: 13px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-right: 1.5px solid #eef2fb;
+  }
+
+  .detail-cell:nth-child(even) { border-right: none; background: #f4f8ff; }
+  .detail-cell:nth-child(3),
+  .detail-cell:nth-child(4) { border-top: 1.5px solid #eef2fb; }
+  .detail-cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: none; }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #b0bcd4;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    word-break: break-all;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Discount badges */
+  .dto-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(5,150,105,0.12);
+    border: 1px solid rgba(5,150,105,0.25);
+    color: #059669;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .price-b2b .dto-badge {
+    background: rgba(217,119,6,0.12);
+    border-color: rgba(217,119,6,0.25);
+    color: #d97706;
+  }
+
+
+  /* ── Filter chips ── */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 15px;
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background: #fff;
+    color: #6b7a9e;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: 0 2px 8px rgba(30,60,120,0.07);
+    letter-spacing: 0.01em;
+    user-select: none;
+  }
+
+  .filter-chip:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #f0f6ff;
+  }
+
+  .filter-chip.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.28);
+  }
+
+  .filter-chip .chip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .6;
+    flex-shrink: 0;
+  }
+
+  .filter-chip.active .chip-dot { opacity: 1; }
+
+  /* Per-field accent when active */
+  .filter-chip[data-field="cn"].active        { background: #2563eb; border-color: #2563eb; }
+  .filter-chip[data-field="descripcion"].active{ background: #7c3aed; border-color: #7c3aed; }
+  .filter-chip[data-field="marca"].active      { background: #d97706; border-color: #d97706; }
+  .filter-chip[data-field="gama"].active       { background: #059669; border-color: #059669; }
+  .filter-chip[data-field="ean_uc"].active     { background: #0891b2; border-color: #0891b2; }
+  .filter-chip[data-field="globe"].active      { background: #db2777; border-color: #db2777; }
+
+  /* ── Empty / intro states ── */
+  .state {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+    padding: 60px 24px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .state-icon {
+    width: 80px; height: 80px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+  }
+
+  .state h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a2340;
+    margin-bottom: 8px;
+  }
+
+  .state p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Brand color map ── */
+  .brand-NANCARE { background: rgba(239,68,68,0.10); color: #dc2626; }
+  .brand-NAN     { background: rgba(37,99,235,0.10); color: #2563eb; }
+  .brand-NIDINA  { background: rgba(13,148,136,0.10); color: #0d9488; }
+  .brand-NATIVA  { background: rgba(22,163,74,0.10); color: #16a34a; }
+  .brand-GERBER  { background: rgba(217,119,6,0.12); color: #b45309; }
+  .brand-NESTLE  { background: rgba(124,58,237,0.10); color: #7c3aed; }
+  .brand-YOGOLINO{ background: rgba(219,39,119,0.10); color: #db2777; }
+
+  /* ── Highlight match ── */
+  mark {
+    background: rgba(37,99,235,0.15);
+    color: #2563eb;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown { from { opacity:0; transform: translateY(-20px); } to { opacity:1; transform: none; } }
+  @keyframes fadeUp   { from { opacity:0; transform: translateY(20px);  } to { opacity:1; transform: none; } }
+  @keyframes cardIn   { from { opacity:0; transform: translateY(12px);  } to { opacity:1; transform: none; } }
+  @keyframes pulse    { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+
+  .card:nth-child(1) { animation-delay: 0.00s }
+  .card:nth-child(2) { animation-delay: 0.04s }
+  .card:nth-child(3) { animation-delay: 0.08s }
+  .card:nth-child(4) { animation-delay: 0.12s }
+  .card:nth-child(5) { animation-delay: 0.16s }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 2;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  footer strong { color: #64748b; }
+
+  /* ══════════════════════════════════════════════
+     CALCULADORA TRANSFERENCIA
+  ══════════════════════════════════════════════ */
+
+  /* Layout two-col when calc open */
+  .main-layout {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .col-results {
+    flex: 1;
+    min-width: 0;
+    max-width: 920px;
+  }
+
+  /* Calc panel */
+  .calc-panel {
+    width: 380px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 48px rgba(37,99,235,0.14), 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: none;
+    animation: calcSlideIn 0.35s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .calc-panel.visible { display: block; }
+
+  @keyframes calcSlideIn {
+    from { opacity:0; transform: translateX(30px) scale(.97); }
+    to   { opacity:1; transform: none; }
+  }
+
+  /* Calc header */
+  .calc-header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%);
+    padding: 20px 22px 16px;
+    color: #fff;
+    position: relative;
+  }
+
+  .calc-header-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 6px;
+  }
+
+  .calc-product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .calc-product-meta {
+    font-size: 12px;
+    opacity: .7;
+  }
+
+  .calc-pvl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  .calc-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: rgba(255,255,255,0.18);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    width: 30px; height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .calc-close:hover { background: rgba(255,255,255,0.32); }
+
+  /* Promo tabs */
+  .calc-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 16px 18px 0;
+  }
+
+  .calc-tab {
+    flex: 1;
+    padding: 9px 6px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #f8faff;
+    color: #6b7a9e;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+    text-align: center;
+    letter-spacing: .01em;
+  }
+
+  .calc-tab:hover { border-color: #2563eb; color: #2563eb; }
+
+  .calc-tab.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37,99,235,.28);
+  }
+
+  .calc-tab[data-promo="2x1"].active  { background:#7c3aed; border-color:#7c3aed; box-shadow:0 4px 14px rgba(124,58,237,.28); }
+  .calc-tab[data-promo="3x2"].active  { background:#059669; border-color:#059669; box-shadow:0 4px 14px rgba(5,150,105,.28); }
+
+  /* Qty stepper */
+  .calc-qty-wrap {
+    padding: 18px 18px 0;
+  }
+
+  .calc-qty-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+
+  .calc-qty-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f8faff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .calc-qty-btn {
+    background: none;
+    border: none;
+    width: 52px; height: 52px;
+    font-size: 22px;
+    font-weight: 300;
+    color: #2563eb;
+    cursor: pointer;
+    transition: background .15s;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .calc-qty-btn:hover { background: #eff6ff; }
+  .calc-qty-btn:active { background: #dbeafe; }
+
+  .calc-qty-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a2340;
+    letter-spacing: -.02em;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .calc-qty-tier {
+    padding: 8px 18px 0;
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .calc-qty-tier strong { color: #2563eb; }
+
+  /* Divider */
+  .calc-divider {
+    height: 1.5px;
+    background: #eef2fb;
+    margin: 16px 18px 0;
+  }
+
+  /* Results breakdown */
+  .calc-breakdown {
+    padding: 14px 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .calc-row-label { color: #6b7a9e; font-weight: 500; }
+  .calc-row-value { font-weight: 700; color: #1a2340; }
+
+  .calc-row-value.green  { color: #059669; }
+  .calc-row-value.amber  { color: #d97706; }
+  .calc-row-value.purple { color: #7c3aed; }
+
+  /* Total box */
+  .calc-total {
+    margin: 14px 18px 18px;
+    background: linear-gradient(135deg, #f0f6ff 0%, #e8f5f2 100%);
+    border: 2px solid #dbeafe;
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .calc-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .calc-total-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .calc-total-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a2340;
+    letter-spacing: -.02em;
+    line-height: 1;
+  }
+
+  .calc-total-amount span { font-size: 16px; opacity: .5; font-weight: 500; }
+
+  .calc-saving {
+    font-size: 13px;
+    color: #059669;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .calc-eff-dto {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(5,150,105,0.12);
+    border: 1px solid rgba(5,150,105,.25);
+    color: #059669;
+    border-radius: 99px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  /* Select button on cards */
+  .btn-select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #f0f6ff, #e8f5f2);
+    border: none;
+    border-top: 1.5px solid #eef2fb;
+    color: #2563eb;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    text-align: center;
+    transition: all .18s;
+  }
+  .btn-select:hover { background: #2563eb; color: #fff; }
+  .btn-select.selected { background: #2563eb; color: #fff; }
+
+  /* Promo info note */
+  .calc-promo-note {
+    padding: 0 18px;
+    font-size: 12px;
+    color: #7c8db5;
+    background: #f8faff;
+    border-radius: 10px;
+    margin: 12px 18px 0;
+    padding: 10px 14px;
+    line-height: 1.5;
+    border: 1px solid #eef2fb;
+  }
+
+  /* ── Dto toggle (3x2) ── */
+  .calc-toggle-wrap {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px 0;
+  }
+  .calc-toggle-wrap.visible { display: flex; }
+
+  .calc-toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a2340;
+    line-height: 1.3;
+  }
+  .calc-toggle-label small {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 400;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 44px; height: 24px;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #e2e8f0;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform .2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .toggle-switch input:checked + .toggle-slider { background: #059669; }
+  .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+  /* Dto efectivo pill in total */
+  .dto-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .dto-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 99px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .dto-pill.promo { background: rgba(124,58,237,.12); color: #7c3aed; }
+  .dto-pill.unit  { background: rgba(5,150,105,.12);  color: #059669; }
+  .dto-pill.total { background: #1a2340; color: #fff; font-size: 13px; }
+
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="header-badge"><span></span> Tarifa desde 1 Abril 2026</div>
+    <h1>Nutrición <em>Infantil</em></h1>
+    <p class="subtitle">Tarifa desde 1 Abril 2026 · 128 productos</p>
+  </header>
+
+  <div class="search-wrap">
+    <label class="search-label" id="searchLabel" for="searchInput">Buscar por Código Nacional</label>
+    <div class="search-box">
+      <svg class="search-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        inputmode="decimal"
+        placeholder="Ej: 198297.1"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="clear-btn" id="clearBtn" aria-label="Limpiar">✕</button>
+    </div>
+    <div class="results-meta" id="meta"></div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-field="cn">
+        <span class="chip-dot"></span> C.N.
+      </button>
+      <button class="filter-chip" data-field="descripcion">
+        <span class="chip-dot"></span> Descripción
+      </button>
+      <button class="filter-chip" data-field="marca">
+        <span class="chip-dot"></span> Marca
+      </button>
+      <button class="filter-chip" data-field="gama">
+        <span class="chip-dot"></span> Gama
+      </button>
+      <button class="filter-chip" data-field="ean_uc">
+        <span class="chip-dot"></span> EAN UC
+      </button>
+      <button class="filter-chip" data-field="globe">
+        <span class="chip-dot"></span> Globe
+      </button>
+    </div>
+  </div>
+
+  <div class="main-layout" id="mainLayout">
+    <div class="col-results" id="colResults">
+      <div id="results"></div>
+    </div>
+
+    <!-- ═══ CALCULADORA TRANSFERENCIA ═══ -->
+    <div class="calc-panel" id="calcPanel">
+      <div class="calc-header">
+        <button class="calc-close" id="calcClose" title="Cerrar">✕</button>
+        <div class="calc-header-label">⚡ Calculadora Transfer</div>
+        <div class="calc-product-name" id="calcName">—</div>
+        <div class="calc-product-meta" id="calcMeta">—</div>
+        <div class="calc-pvl-pill">PVL: <span id="calcPvlPill">—</span></div>
+      </div>
+
+      <div class="calc-tabs">
+        <button class="calc-tab active" data-promo="unidades">Unidades</button>
+        <button class="calc-tab" data-promo="2x1">2×1</button>
+        <button class="calc-tab" data-promo="3x2">3×2</button>
+      </div>
+
+      <div class="calc-qty-wrap">
+        <div class="calc-qty-label">Unidades a transferir</div>
+        <div class="calc-qty-row">
+          <button class="calc-qty-btn" id="qtyMinus">−</button>
+          <input class="calc-qty-input" id="qtyInput" type="number" min="1" max="999" value="1">
+          <button class="calc-qty-btn" id="qtyPlus">+</button>
+        </div>
+        <div class="calc-qty-tier" id="qtyTier"></div>
+      </div>
+
+      <div id="calcPromoNote" class="calc-promo-note" style="display:none"></div>
+
+      <!-- Toggle dto unitario (solo 3x2) -->
+      <div class="calc-toggle-wrap" id="toggleWrap">
+        <div class="calc-toggle-label">
+          Aplicar dto. unitario
+          <small id="toggleHint">19% o 21,5% según uds. facturadas</small>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dtoToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="calc-divider"></div>
+
+      <div class="calc-breakdown" id="calcBreakdown"></div>
+
+      <div class="calc-total" id="calcTotal"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>(1)</strong> DTO. 20% pedidos directos &nbsp;·&nbsp;
+    <strong>(2)</strong> DTO. 1,5% pedidos web B2B &nbsp;·&nbsp;
+    <strong>(3)</strong> PVPR recomendado Nestlé — precio final a criterio del distribuidor
+  </footer>
+
+</div>
+
+<script>
+const DATA = {"titulo":"Tarifa Precios Nutrición Infantil - Farmacia","fecha":"Abril 2026","notas":{"dto_1":"Descuento para pedidos directos","dto_b2b":"Descuento para pedidos por web","pvpr_2025":"Los precios a venta público son recomendados de Nestlé. El precio que acabe fijando el distribuidor queda supeditado a su propio criterio/decisión"},"productos":[{"marca":"NANCARE","gama":"NANCARE","ean_uc":"8000300401752","ean_uv":"8000300401745","globe":"12447293","cn":"198297.1","descripcion":"NANCARE FLORA-EQUILIBRIUM","peso_unidad":"20x2,2g","uni_caja":6,"pvl":13.25,"dto_1":0.2,"p_neto":10.6,"dto_b2b":0.015,"p_neto_b2b":10.4012,"pvpr_2025":17.95},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"8000300416435","ean_uv":"8000300416428","globe":"12518189","cn":"198299.5","descripcion":"NANCARE Vit D 10ml","peso_unidad":"10ml","uni_caja":6,"pvl":8.5,"dto_1":0.2,"p_neto":6.8,"dto_b2b":0.015,"p_neto_b2b":6.6725,"pvpr_2025":11.5},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"8000300417524","ean_uv":"8000300417531","globe":"12525489","cn":"199556.8","descripcion":"NANCARE FloraPro","peso_unidad":"5ml","uni_caja":6,"pvl":10.4,"dto_1":0.2,"p_neto":8.32,"dto_b2b":0.015,"p_neto_b2b":8.164,"pvpr_2025":15.95},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"8445291887770","ean_uv":"8445291887756","globe":"12624249","cn":"223378.2","descripcion":"NANCARE Hydrate líquido NUEVO","peso_unidad":"4x200ml","uni_caja":6,"pvl":5.54,"dto_1":0.2,"p_neto":4.432,"dto_b2b":0.015,"p_neto_b2b":4.3489,"pvpr_2025":7.5},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"0077544005358","ean_uv":"077544005365","globe":"12586980","cn":"216526.7","descripcion":"NANCARE Mutivitaminas","peso_unidad":"81g","uni_caja":24,"pvl":7.1,"dto_1":0.2,"p_neto":5.68,"dto_b2b":0.015,"p_neto_b2b":5.5735,"pvpr_2025":9.6},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"8445291819764","ean_uv":"8445291852754","globe":"12624981","cn":"221280.0","descripcion":"NANCARE ColiPro NUEVO","peso_unidad":"6x10ml","uni_caja":6,"pvl":14.0,"dto_1":0.2,"p_neto":11.2,"dto_b2b":0.015,"p_neto_b2b":10.99,"pvpr_2025":18.95},{"marca":"NANCARE","gama":"NANCARE","ean_uc":"0077544005334","ean_uv":"077544005341","globe":"12586949","cn":"215606.7","descripcion":"NANCARE Inmunidad","peso_unidad":"81g","uni_caja":24,"pvl":7.1,"dto_1":0.2,"p_neto":5.68,"dto_b2b":0.015,"p_neto_b2b":5.5735,"pvpr_2025":9.6},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"8470003980579","ean_uv":"7613035615106","globe":"12472657","cn":"398057.9","descripcion":"NAN EXPERTPRO Sin Lactosa","peso_unidad":"400g","uni_caja":12,"pvl":11.38,"dto_1":0.2,"p_neto":9.104,"dto_b2b":0.015,"p_neto_b2b":8.9333,"pvpr_2025":13.5},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"8445291589063","ean_uv":"8445291589070","globe":"12605620","cn":"327320.6","descripcion":"PreNAN polvo","peso_unidad":"400g","uni_caja":12,"pvl":24.18,"dto_1":0.2,"p_neto":19.344,"dto_b2b":0.015,"p_neto_b2b":18.9813,"pvpr_2025":26.95},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"7613287157386","ean_uv":"7613287157393","globe":"12460905","cn":"151709.8","descripcion":"NAN PRE HMF","peso_unidad":"72x1g","uni_caja":6,"pvl":36.55,"dto_1":0.2,"p_neto":29.24,"dto_b2b":0.015,"p_neto_b2b":28.6917,"pvpr_2025":40.72},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"7613034536723","ean_uv":"7613034536730","globe":"12539737","cn":"197972.8","descripcion":"NAN CONFORT 1","peso_unidad":"800g","uni_caja":6,"pvl":29.64,"dto_1":0.2,"p_neto":23.712,"dto_b2b":0.015,"p_neto_b2b":23.2674,"pvpr_2025":33.0},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"7613039792377","ean_uv":"7613039792483","globe":"12548937","cn":"206582.6","descripcion":"NAN CONFORT 2","peso_unidad":"800g","uni_caja":6,"pvl":27.15,"dto_1":0.2,"p_neto":21.72,"dto_b2b":0.015,"p_neto_b2b":21.3127,"pvpr_2025":30.25},{"marca":"NAN","gama":"FUNCIONALES","ean_uc":"7613035478770","ean_uv":"7613035478787","globe":"12607551","cn":"245936.6","descripcion":"NAN A.R","peso_unidad":"800g","uni_caja":6,"pvl":27.0425,"dto_1":0.2,"p_neto":21.634,"dto_b2b":0.015,"p_neto_b2b":21.2283,"pvpr_2025":30.2},{"marca":"NAN SUPREME","gama":"NAN SUPREME","ean_uc":"7613035854444","ean_uv":"7613035854451","globe":"12568654","cn":"183880.3","descripcion":"NAN SUPREME pro 1","peso_unidad":"800g","uni_caja":6,"pvl":27.8,"dto_1":0.2,"p_neto":22.24,"dto_b2b":0.015,"p_neto_b2b":21.823,"pvpr_2025":30.95},{"marca":"NAN SUPREME","gama":"NAN SUPREME","ean_uc":"7613035943742","ean_uv":"7613035943759","globe":"12572086","cn":"183881.0","descripcion":"NAN SUPREMEpro 2","peso_unidad":"800g","uni_caja":6,"pvl":25.85,"dto_1":0.2,"p_neto":20.68,"dto_b2b":0.015,"p_neto_b2b":20.2922,"pvpr_2025":29.95},{"marca":"NAN SUPREME","gama":"NAN SUPREME","ean_uc":"7613036951449","ean_uv":"7613036951456","globe":"12569025","cn":"192884.9","descripcion":"NAN SUPREMEpro 3","peso_unidad":"800g","uni_caja":6,"pvl":23.6,"dto_1":0.2,"p_neto":18.88,"dto_b2b":0.015,"p_neto_b2b":18.526,"pvpr_2025":27.5},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613032849283","ean_uv":"7613032849290","globe":"12549370","cn":"156493.1","descripcion":"NAN OPTIPRO 1","peso_unidad":"800g","uni_caja":6,"pvl":21.5,"dto_1":0.2,"p_neto":17.2,"dto_b2b":0.015,"p_neto_b2b":16.8775,"pvpr_2025":23.95},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613032875305","ean_uv":"7613032875312","globe":"12578223","cn":"156495.5","descripcion":"NAN OPTIPRO 2","peso_unidad":"800g","uni_caja":6,"pvl":20.11,"dto_1":0.2,"p_neto":16.088,"dto_b2b":0.015,"p_neto_b2b":15.7863,"pvpr_2025":23.3},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613032875268","ean_uv":"7613032875275","globe":"12578221","cn":"156496.2","descripcion":"NAN OPTIPRO 3","peso_unidad":"800g","uni_caja":6,"pvl":19.19,"dto_1":0.2,"p_neto":15.352,"dto_b2b":0.015,"p_neto_b2b":15.0641,"pvpr_2025":22.35},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613036167567","ean_uv":"7613036167574","globe":"12579005","cn":"168004.4","descripcion":"NAN OPTIPRO 4","peso_unidad":"800g","uni_caja":6,"pvl":17.54,"dto_1":0.2,"p_neto":14.032,"dto_b2b":0.015,"p_neto_b2b":13.7689,"pvpr_2025":20.44},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613287472243","ean_uv":"7613287472250","globe":"12549466","cn":"202262.1","descripcion":"NAN OPTIPRO 1  BiB","peso_unidad":"2x600g","uni_caja":6,"pvl":28.7,"dto_1":0.2,"p_neto":22.96,"dto_b2b":0.015,"p_neto_b2b":22.5295,"pvpr_2025":31.95},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613287420077","ean_uv":"7613287420114","globe":"12578237","cn":"202263.8","descripcion":"NAN OPTIPRO 2 BiB","peso_unidad":"2x600g","uni_caja":6,"pvl":24.15,"dto_1":0.2,"p_neto":19.32,"dto_b2b":0.015,"p_neto_b2b":18.9577,"pvpr_2025":27.95},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613287424099","ean_uv":"7613287424105","globe":"12579061","cn":"202264.5","descripcion":"NAN OPTIPRO 3 BiB","peso_unidad":"2x600g","uni_caja":6,"pvl":22.89,"dto_1":0.2,"p_neto":18.312,"dto_b2b":0.015,"p_neto_b2b":17.9687,"pvpr_2025":26.52},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"8445290024145","ean_uv":"8445290024152","globe":"12575908","cn":"206580.2","descripcion":"NAN Optipro1 Liquida","peso_unidad":"500ml","uni_caja":12,"pvl":2.37,"dto_1":0.2,"p_neto":1.896,"dto_b2b":0.015,"p_neto_b2b":1.8604,"pvpr_2025":2.99},{"marca":"NAN OPTIPRO","gama":"NAN OPTIPRO","ean_uc":"7613038930251","ean_uv":"8445290832887","globe":"12575914","cn":"192045.4","descripcion":"NAN 2 Optipro Liquida","peso_unidad":"500ml","uni_caja":12,"pvl":2.19,"dto_1":0.2,"p_neto":1.752,"dto_b2b":0.015,"p_neto_b2b":1.7191,"pvpr_2025":2.75},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613035264083","ean_uv":"7613035264090","globe":"12628646","cn":"177614.3","descripcion":"NIDINA Confort Digest","peso_unidad":"800g","uni_caja":6,"pvl":21.82,"dto_1":0.2,"p_neto":17.456,"dto_b2b":0.015,"p_neto_b2b":17.1287,"pvpr_2025":24.3},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613032403720","ean_uv":"7613032403737","globe":"12564812","cn":"388462.4","descripcion":"NIDINA 1","peso_unidad":"800g","uni_caja":6,"pvl":14.83,"dto_1":0.2,"p_neto":11.864,"dto_b2b":0.015,"p_neto_b2b":11.6415,"pvpr_2025":16.95},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613032378240","ean_uv":"7613032378257","globe":"12565354","cn":"368100.1","descripcion":"NIDINA 2","peso_unidad":"800g","uni_caja":6,"pvl":17.23,"dto_1":0.2,"p_neto":13.784,"dto_b2b":0.015,"p_neto_b2b":13.5255,"pvpr_2025":19.95},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613032376840","ean_uv":"7613032376857","globe":"14132191","cn":"247789.6","descripcion":"NIDINA 3","peso_unidad":"800g","uni_caja":6,"pvl":15.3128,"dto_1":0.2,"p_neto":12.2502,"dto_b2b":0.015,"p_neto_b2b":12.0205,"pvpr_2025":17.75},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613035863255","ean_uv":"7613035863262","globe":"14131883","cn":"168900.9","descripcion":"NIDINA 4","peso_unidad":"800g","uni_caja":6,"pvl":15.113,"dto_1":0.2,"p_neto":12.0904,"dto_b2b":0.015,"p_neto_b2b":11.8637,"pvpr_2025":17.75},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"7613287425355","ean_uv":"7613287425362","globe":"12564859","cn":"163982.0","descripcion":"NIDINA 2 BIB","peso_unidad":"1200g","uni_caja":6,"pvl":24.53,"dto_1":0.2,"p_neto":19.624,"dto_b2b":0.015,"p_neto_b2b":19.256,"pvpr_2025":28.4},{"marca":"NIDINA","gama":"NIDINA","ean_uc":"8445290666697","ean_uv":"8445290666680","globe":"12576232","cn":"397968.9","descripcion":"NIDINA 2 liquida","peso_unidad":"1L","uni_caja":4,"pvl":2.58,"dto_1":0.2,"p_neto":2.064,"dto_b2b":0.015,"p_neto_b2b":2.0253,"pvpr_2025":2.89},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"7613287933218","ean_uv":"7613287933225","globe":"12556731","cn":"161544.2","descripcion":"NATIVA 2  Liquida","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"7613032405601","ean_uv":"7613032405618","globe":"12561316","cn":"311811.8","descripcion":"NATIVA 1","peso_unidad":"800g","uni_caja":6,"pvl":12.79,"dto_1":0.2,"p_neto":10.232,"dto_b2b":0.015,"p_neto_b2b":10.0401,"pvpr_2025":13.4512},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"7613032377625","ean_uv":"7613032377632","globe":"12561939","cn":"398115.6","descripcion":"NATIVA 2","peso_unidad":"800g","uni_caja":6,"pvl":12.3,"dto_1":0.2,"p_neto":9.84,"dto_b2b":0.015,"p_neto_b2b":9.6555,"pvpr_2025":13.4512},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"7613287425317","ean_uv":"7613287425324","globe":"12561993","cn":"202266.9","descripcion":"NATIVA 2 Fto Ahorro","peso_unidad":"1200g","uni_caja":6,"pvl":14.85,"dto_1":0.2,"p_neto":11.88,"dto_b2b":0.015,"p_neto_b2b":11.6572,"pvpr_2025":17.2},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"7613033636530","ean_uv":"7613033636547","globe":"12561917","cn":"162576.2","descripcion":"NATIVA 3","peso_unidad":"800g","uni_caja":6,"pvl":11.28,"dto_1":0.2,"p_neto":9.024,"dto_b2b":0.015,"p_neto_b2b":8.8548,"pvpr_2025":12.3},{"marca":"NATIVA","gama":"NATIVA","ean_uc":"8445291564824","ean_uv":"8445291564831","globe":"12604502","cn":"218559.3","descripcion":"NATIVA 3 Fto Ahorro","peso_unidad":"1200g","uni_caja":6,"pvl":14.85,"dto_1":0.2,"p_neto":11.88,"dto_b2b":0.015,"p_neto_b2b":11.6572,"pvpr_2025":17.2},{"marca":"NATIVA CRECIMIENTO","gama":"NATIVA CRECIMIENTO","ean_uc":"8410100014289","ean_uv":"8410100139142","globe":"12573420","cn":"321646.3","descripcion":"NESTLE NATIVA CRECIMIENTO 3 original","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NATIVA CRECIMIENTO","gama":"NATIVA CRECIMIENTO","ean_uc":"7613034638649","ean_uv":"7613034638656","globe":"12598802","cn":"170935.6","descripcion":"NESTLE NATIVA CRECIMIENTO 3 galleta","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NATIVA CRECIMIENTO","gama":"NATIVA CRECIMIENTO","ean_uc":"8410100189413","ean_uv":"8410100189420","globe":"12573421","cn":"257086.3","descripcion":"NESTLE NATIVA  CRECIMIENTO 3 cereales","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NESTLE JUNIOR","gama":"NESTLE JUNIOR","ean_uc":"8410100014333","ean_uv":"8410100139159","globe":"12573368","cn":"154695.1","descripcion":"NESTLE JUNIOR CRECIMIENTO  original 1L 3 años","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NESTLE JUNIOR","gama":"NESTLE JUNIOR","ean_uc":"7613033640513","ean_uv":"7613033640520","globe":"12622849","cn":"163994.3","descripcion":"NESTLE JUNIOR CRECIMIENTO  galleta 1L 3 años","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"NESTLE JUNIOR","gama":"NESTLE JUNIOR","ean_uc":"7613039765258","ean_uv":"7613039765265","globe":"12622880","cn":"198668.9","descripcion":"NESTLE JUNIOR CRECIMIENTO cereales 1L 3 años","peso_unidad":"1L","uni_caja":6,"pvl":2.05,"dto_1":0.2,"p_neto":1.64,"dto_b2b":0.015,"p_neto_b2b":1.6092,"pvpr_2025":2.35},{"marca":"GERBER PAPILLAS","gama":"Papillas 0%0%","ean_uc":"8445291745032","ean_uv":"8445291745025","globe":"12614736","cn":"220402.7","descripcion":"GERBER Multicerales Formato Ahorro 510g NUEVO","peso_unidad":"510g","uni_caja":6,"pvl":5.95,"dto_1":0.2,"p_neto":4.76,"dto_b2b":0.015,"p_neto_b2b":4.6707,"pvpr_2025":7.49},{"marca":"GERBER PAPILLAS","gama":"Papillas 0%0%","ean_uc":"8445291745063","ean_uv":"8445291745056","globe":"12614716","cn":"220403.4","descripcion":"GERBER Multicerales Galleta Formato Ahorro 510g NUEVO","peso_unidad":"510g","uni_caja":6,"pvl":5.95,"dto_1":0.2,"p_neto":4.76,"dto_b2b":0.015,"p_neto_b2b":4.6707,"pvpr_2025":7.49},{"marca":"GERBER PAPILLAS","gama":"Papillas Funcionales","ean_uc":"7613287083791","ean_uv":"7613287083807","globe":"12550921","cn":"201067.3","descripcion":"GERBER ExpertCare Avena Integral con Ciruela 250g","peso_unidad":"250g","uni_caja":9,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.49},{"marca":"GERBER PAPILLAS","gama":"Papillas Funcionales","ean_uc":"7613287083760","ean_uv":"7613287083777","globe":"12576877","cn":"201066.6","descripcion":"GERBER ExpertCare SIN GLUTEN Crema de Arroz 250g","peso_unidad":"250g","uni_caja":9,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.49},{"marca":"GERBER PAPILLAS","gama":"Papilla Sinlac","ean_uc":"8445291126916","ean_uv":"8445291126923","globe":"12578379","cn":"215941.9","descripcion":"GERBER ExpertCare SINLAC 250g","peso_unidad":"250g","uni_caja":9,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.49},{"marca":"GERBER PAPILLAS","gama":"Papillas Funcionales","ean_uc":"8445291678507","ean_uv":"8445291678613","globe":"12611002","cn":"219860.9","descripcion":"GERBER Arroz Avena Manzana","peso_unidad":"250g","uni_caja":9,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.49},{"marca":"GERBER M&D","gama":"Tarritos Savoury","ean_uc":"7613287804990","ean_uv":"7613287805102","globe":"12515337","cn":"204075.5","descripcion":"GERBER Orgnc Hortalizas Ternera","peso_unidad":"190g","uni_caja":6,"pvl":1.85,"dto_1":0.2,"p_neto":1.48,"dto_b2b":0.015,"p_neto_b2b":1.4522,"pvpr_2025":2.34},{"marca":"GERBER M&D","gama":"Tarritos Savoury","ean_uc":"7613287805119","ean_uv":"7613287805126","globe":"12515332","cn":"204076.2","descripcion":"GERBER Organic Guisantes Patata Pollo","peso_unidad":"190g","uni_caja":6,"pvl":1.85,"dto_1":0.2,"p_neto":1.48,"dto_b2b":0.015,"p_neto_b2b":1.4522,"pvpr_2025":2.34},{"marca":"GERBER M&D","gama":"Tarritos Savoury","ean_uc":"7613287800497","ean_uv":"7613287800602","globe":"12515353","cn":"204077.9","descripcion":"GERBER Organic Zanahoria Tomate Pavo","peso_unidad":"190g","uni_caja":6,"pvl":1.85,"dto_1":0.2,"p_neto":1.48,"dto_b2b":0.015,"p_neto_b2b":1.4522,"pvpr_2025":2.34},{"marca":"GERBER M&D","gama":"Tarritos Savoury","ean_uc":"8445290155757","ean_uv":"8445290155740","globe":"12512818","cn":"196878.4","descripcion":"GERBER Organic Brocoli Guisantes y Pavo","peso_unidad":"190g","uni_caja":6,"pvl":1.85,"dto_1":0.2,"p_neto":1.48,"dto_b2b":0.015,"p_neto_b2b":1.4522,"pvpr_2025":2.34},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445290218018","ean_uv":"8445290218001","globe":"12513208","cn":"201412.1","descripcion":"GERBER Pouch Organic Pera, Manzana, Plátano","peso_unidad":"90g","uni_caja":7,"pvl":1.3,"dto_1":0.2,"p_neto":1.04,"dto_b2b":0.015,"p_neto_b2b":1.0205,"pvpr_2025":1.64},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445290217981","ean_uv":"8445290217974","globe":"12513199","cn":"194259.3","descripcion":"GERBER Pouch Organic Pera","peso_unidad":"90g","uni_caja":7,"pvl":1.3,"dto_1":0.2,"p_neto":1.04,"dto_b2b":0.015,"p_neto_b2b":1.0205,"pvpr_2025":1.64},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445290217240","ean_uv":"8445290217233","globe":"12513210","cn":"207350.0","descripcion":"GERBER Pouch Organic Mango","peso_unidad":"90g","uni_caja":7,"pvl":1.3,"dto_1":0.2,"p_neto":1.04,"dto_b2b":0.015,"p_neto_b2b":1.0205,"pvpr_2025":1.64},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445291246171","ean_uv":"8445291246164","globe":"12585070","cn":"220401","descripcion":"GERBER Organic Fresa Plátano 90g","peso_unidad":"90g","uni_caja":7,"pvl":1.3,"dto_1":0.2,"p_neto":1.04,"dto_b2b":0.015,"p_neto_b2b":1.0205,"pvpr_2025":1.64},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445290317001","ean_uv":"8445290223104","globe":"12513207","cn":"203772.4","descripcion":"GERBER Pouch Organic Multipack Pera, Manzana, Plátano","peso_unidad":"4x90g","uni_caja":4,"pvl":4.35,"dto_1":0.2,"p_neto":3.48,"dto_b2b":0.015,"p_neto_b2b":3.4147,"pvpr_2025":5.5},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445291107816","ean_uv":"8445291107502","globe":"12577580","cn":"214180.3","descripcion":"GERBER Organic Mango MP 4(4x90g) X2","peso_unidad":"4x90g","uni_caja":4,"pvl":4.35,"dto_1":0.2,"p_neto":3.48,"dto_b2b":0.015,"p_neto_b2b":3.4147,"pvpr_2025":5.5},{"marca":"GERBER M&D","gama":"Pouches","ean_uc":"8445291769168","ean_uv":"8445291769175","globe":"12616351","cn":"221279.4","descripcion":"GERBER Organic Fresa Plátano MULTIPACK 4x90g","peso_unidad":"4x90g","uni_caja":4,"pvl":4.35,"dto_1":0.2,"p_neto":3.48,"dto_b2b":0.015,"p_neto_b2b":3.4147,"pvpr_2025":5.5},{"marca":"GERBER M&D","gama":"Snacks","ean_uc":"7613287322838","ean_uv":"8445290189004","globe":"12515335","cn":"201430.5","descripcion":"GERBER Puff Snack Organic de Cereales y Frambuesa","peso_unidad":"35g","uni_caja":5,"pvl":1.9483,"dto_1":0.2,"p_neto":1.5586,"dto_b2b":0.015,"p_neto_b2b":1.5294,"pvpr_2025":2.45},{"marca":"GERBER M&D","gama":"Snacks","ean_uc":"8445290189080","ean_uv":"8445290189097","globe":"12514752","cn":"208203.8","descripcion":"GERBER Organic Puff Cereales con Plátano","peso_unidad":"35g","uni_caja":5,"pvl":1.9483,"dto_1":0.2,"p_neto":1.5586,"dto_b2b":0.015,"p_neto_b2b":1.5294,"pvpr_2025":2.45},{"marca":"GERBER M&D","gama":"Snacks","ean_uc":"8445291345324","ean_uv":"8445291345317","globe":"12592090","cn":"217756.7","descripcion":"GERBER Organic Snack con Mango y Plátano 35g","peso_unidad":"35g","uni_caja":5,"pvl":1.9483,"dto_1":0.2,"p_neto":1.5586,"dto_b2b":0.015,"p_neto_b2b":1.5294,"pvpr_2025":2.45},{"marca":"GERBER M&D","gama":"Snacks","ean_uc":"8445291345096","ean_uv":"8445291345089","globe":"12592078","cn":"201429.9","descripcion":"GERBER Organic Puffs con Tomate y Zanahoria 35g","peso_unidad":"35g","uni_caja":5,"pvl":1.9483,"dto_1":0.2,"p_neto":1.5586,"dto_b2b":0.015,"p_neto_b2b":1.5294,"pvpr_2025":2.45},{"marca":"GERBER M&D","gama":"Snacks","ean_uc":"8445291408531","ean_uv":"8445291408524","globe":"12614267","cn":"221282.4","descripcion":"GERBER Organic Primeros Mordisq 7x28gX2","peso_unidad":"28g","uni_caja":7,"pvl":1.9483,"dto_1":0.2,"p_neto":1.5586,"dto_b2b":0.015,"p_neto_b2b":1.5294,"pvpr_2025":2.45},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 0%0%","ean_uc":"8445291983922","ean_uv":"8445291983915","globe":"12629647","cn":"223808.4","descripcion":"NESTLE 0%0% 8 Cereales GB2488 8x570g ES NUEVO","peso_unidad":"570g","uni_caja":8,"pvl":6.03,"dto_1":0.2,"p_neto":4.824,"dto_b2b":0.015,"p_neto_b2b":4.7336,"pvpr_2025":6.99},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 0%0%","ean_uc":"8445291713185","ean_uv":"8445291713178","globe":"12619556","cn":"223811.4","descripcion":"NESTLE 0%0% 8 Cereales GB2488 8x330g ES NUEVO","peso_unidad":"330g","uni_caja":8,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.13},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 0%0%","ean_uc":"8445291819351","ean_uv":"8445291819344","globe":"12619549","cn":"223809.1","descripcion":"NESTLE 0%0% 8CerFruits GFB2490 8x330g ES NUEVO","peso_unidad":"330g","uni_caja":8,"pvl":3.57,"dto_1":0.2,"p_neto":2.856,"dto_b2b":0.015,"p_neto_b2b":2.8024,"pvpr_2025":4.13},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 240g","ean_uc":"8445291221116","ean_uv":"8445291220904","globe":"12651158","cn":"215823.8","descripcion":"NESTLÉ Papilla Sin Gluten Maíz y Arroz","peso_unidad":"180g","uni_caja":9,"pvl":2.18,"dto_1":0.2,"p_neto":1.744,"dto_b2b":0.015,"p_neto_b2b":1.7113,"pvpr_2025":2.5},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 475g","ean_uc":"8445290663689","ean_uv":"8445290663672","globe":"12550958","cn":"252650.1","descripcion":"NESTLÉ Papilla 8 Cereales con Cacao","peso_unidad":"475g","uni_caja":6,"pvl":3.58,"dto_1":0.2,"p_neto":2.864,"dto_b2b":0.015,"p_neto_b2b":2.8103,"pvpr_2025":4.15},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 475g","ean_uc":"8445290662859","ean_uv":"8445290662842","globe":"12550923","cn":"152063.0","descripcion":"NESTLÉ Papilla 8 Cereales con Galleta María","peso_unidad":"475g","uni_caja":6,"pvl":3.58,"dto_1":0.2,"p_neto":2.864,"dto_b2b":0.015,"p_neto_b2b":2.8103,"pvpr_2025":4.15},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 475g","ean_uc":"8445290662057","ean_uv":"8445290662040","globe":"12550922","cn":"233825.8","descripcion":"NESTLÉ Papilla 8 Cereales con Miel","peso_unidad":"475g","uni_caja":6,"pvl":3.58,"dto_1":0.2,"p_neto":2.864,"dto_b2b":0.015,"p_neto_b2b":2.8103,"pvpr_2025":4.15},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 725g","ean_uc":"8445290686848","ean_uv":"8445290686893","globe":"12557261","cn":"384255.6","descripcion":"NESTLÉ Papilla 8 Cereales con Miel","peso_unidad":"725g","uni_caja":8,"pvl":4.96,"dto_1":0.2,"p_neto":3.968,"dto_b2b":0.015,"p_neto_b2b":3.8936,"pvpr_2025":5.75},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 725g","ean_uc":"8445290686879","ean_uv":"8445290686862","globe":"12557280","cn":"160768.3","descripcion":"NESTLÉ Papilla 8 Cereales con Galleta María","peso_unidad":"725g","uni_caja":8,"pvl":4.96,"dto_1":0.2,"p_neto":3.968,"dto_b2b":0.015,"p_neto_b2b":3.8936,"pvpr_2025":5.75},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 725g","ean_uc":"8445290677877","ean_uv":"8445290677860","globe":"12551852","cn":"209174.0","descripcion":"NESTLÉ Papilla 8 Cereales con Cacao","peso_unidad":"725g","uni_caja":8,"pvl":4.96,"dto_1":0.2,"p_neto":3.968,"dto_b2b":0.015,"p_neto_b2b":3.8936,"pvpr_2025":5.75},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 950g","ean_uc":"8445290686749","ean_uv":"8445290686732","globe":"12550912","cn":"211958.1","descripcion":"NESTLÉ Papilla 8 Cereales con Miel","peso_unidad":"950g","uni_caja":8,"pvl":6.51,"dto_1":0.2,"p_neto":5.208,"dto_b2b":0.015,"p_neto_b2b":5.1103,"pvpr_2025":7.25},{"marca":"NESTLÉ PAPILLAS","gama":"Papillas 950g","ean_uc":"8445290686770","ean_uv":"8445290686763","globe":"12550917","cn":"211957.4","descripcion":"NESTLÉ Papilla 8 Cereales con Galleta María","peso_unidad":"950g","uni_caja":8,"pvl":6.51,"dto_1":0.2,"p_neto":5.208,"dto_b2b":0.015,"p_neto_b2b":5.1103,"pvpr_2025":7.25},{"marca":"NESTLÉ CMDs","gama":"Brik LyC","ean_uc":"7613031274260","ean_uv":"7613031274840","globe":"12471232","cn":"329912.1","descripcion":"NESTLÉ Brik Leche y Cereales 8 Cereales Pijama","peso_unidad":"2x250ml","uni_caja":6,"pvl":2.43,"dto_1":0.2,"p_neto":1.944,"dto_b2b":0.015,"p_neto_b2b":1.9075,"pvpr_2025":2.69},{"marca":"NESTLÉ CMDs","gama":"Brik LyC","ean_uc":"7613031274857","ean_uv":"7613031274864","globe":"12471054","cn":"303974.1","descripcion":"NESTLÉ Brik Leche y Cereales 8 Cereales con Miel Pijama","peso_unidad":"2x250ml","uni_caja":6,"pvl":2.43,"dto_1":0.2,"p_neto":1.944,"dto_b2b":0.015,"p_neto_b2b":1.9075,"pvpr_2025":2.69},{"marca":"NESTLÉ CMDs","gama":"Brik LyC","ean_uc":"7613031274727","ean_uv":"7613031274734","globe":"12609897","cn":"192675.3","descripcion":"NESTLÉ Brik Leche y Cereales 8 Cereales con Galleta María","peso_unidad":"2x250ml","uni_caja":6,"pvl":2.43,"dto_1":0.2,"p_neto":1.944,"dto_b2b":0.015,"p_neto_b2b":1.9075,"pvpr_2025":2.69},{"marca":"NESTLÉ CRACKERS","gama":"Crackers","ean_uc":"8000300438512","ean_uv":"8000300438529","globe":"12622453","cn":"224413.9","descripcion":"NESTLÉ Crackers Tomate 100g NUEVO","peso_unidad":"100g","uni_caja":6,"pvl":2.32,"dto_1":0.2,"p_neto":1.856,"dto_b2b":0.015,"p_neto_b2b":1.8212,"pvpr_2025":2.59},{"marca":"NESTLÉ CRACKERS","gama":"Crackers","ean_uc":"8000300438444","ean_uv":"8000300438451","globe":"12622199","cn":"224414.6","descripcion":"NESTLÉ Crackers Zanahoria 100g NUEVO","peso_unidad":"100g","uni_caja":6,"pvl":2.32,"dto_1":0.2,"p_neto":1.856,"dto_b2b":0.015,"p_neto_b2b":1.8212,"pvpr_2025":2.59},{"marca":"NESTLÉ GALLETAS","gama":"Galletas","ean_uc":"8000300438499","ean_uv":"8000300438505","globe":"12622519","cn":"223285.3","descripcion":"NESTLÉ PequeGalletas Chocolate 150g NUEVO","peso_unidad":"150g","uni_caja":6,"pvl":3.14,"dto_1":0.2,"p_neto":2.512,"dto_b2b":0.015,"p_neto_b2b":2.4649,"pvpr_2025":3.5},{"marca":"NESTLÉ GALLETAS","gama":"Galletas","ean_uc":"7613033837708","ean_uv":"7613033837715","globe":"12460147","cn":"163989.9","descripcion":"NESTLÉ PequeGalletas","peso_unidad":"180g","uni_caja":6,"pvl":3.14,"dto_1":0.2,"p_neto":2.512,"dto_b2b":0.015,"p_neto_b2b":2.4649,"pvpr_2025":3.5},{"marca":"NESTLÉ SELECCIÓN","gama":"Papillas 0%0%","ean_uc":"7613287544803","ean_uv":"7613287544810","globe":"12539758","cn":"196166.2","descripcion":"NESTLÉ Multicereales 0%0% 270g","peso_unidad":"270g","uni_caja":6,"pvl":3.2,"dto_1":0.2,"p_neto":2.56,"dto_b2b":0.015,"p_neto_b2b":2.512,"pvpr_2025":3.7},{"marca":"NESTLÉ SELECCIÓN","gama":"Papillas 0%0%","ean_uc":"7613287544841","ean_uv":"7613287544858","globe":"12539760","cn":"196167.9","descripcion":"Nestlé 0%0% Multicereales y Frutas  270g","peso_unidad":"270g","uni_caja":6,"pvl":3.2,"dto_1":0.2,"p_neto":2.56,"dto_b2b":0.015,"p_neto_b2b":2.512,"pvpr_2025":3.7},{"marca":"NESTLÉ SELECCIÓN","gama":"Papillas 0%0%","ean_uc":"8445290807434","ean_uv":"8445290807427","globe":"12559844","cn":"212032.7","descripcion":"Nestlé 0%0% Multicereales y Galleta 270g","peso_unidad":"270g","uni_caja":6,"pvl":3.2,"dto_1":0.2,"p_neto":2.56,"dto_b2b":0.015,"p_neto_b2b":2.512,"pvpr_2025":3.7},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613035376625","ean_uv":"7613035376632","globe":"13128523","cn":"178455.1","descripcion":"NESTLÉ Bolsita Manzana, Plátano y Avena","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613035930551","ean_uv":"7613035930568","globe":"12461566","cn":"192998.3","descripcion":"NESTLÉ Bolsita Plátano y Fresa","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613035376861","ean_uv":"7613035376878","globe":"12571022","cn":"178456.8","descripcion":"NESTLÉ Bolsita Manzana, Zanahoria y Mango","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613035487840","ean_uv":"7613035740761","globe":"12441817","cn":"178458.2","descripcion":"NESTLÉ Bolsita Plátano, Naranja y Galleta","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613035487871","ean_uv":"7613035487888","globe":"12565671","cn":"178460.5","descripcion":"NESTLÉ Bolsita Multifrutas","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613034678607","ean_uv":"7613034678614","globe":"12441809","cn":"173324.5","descripcion":"NESTLÉ Bolsita Plátano y Manzana","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613034570512","ean_uv":"7613034570529","globe":"12562923","cn":"173325.2","descripcion":"NESTLÉ Bolsita 4 Frutas","peso_unidad":"90g","uni_caja":16,"pvl":1.05,"dto_1":0.2,"p_neto":0.84,"dto_b2b":0.015,"p_neto_b2b":0.8242,"pvpr_2025":1.16},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613037291346","ean_uv":"07613037029772","globe":"12562914","cn":"173325.2","descripcion":"NESTLE Pure 4 Frutas","peso_unidad":"4x90g","uni_caja":4,"pvl":3.9,"dto_1":0.2,"p_neto":3.12,"dto_b2b":0.015,"p_neto_b2b":3.0615,"pvpr_2025":4.31},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613037291353","ean_uv":"07613037029802","globe":"12441795","cn":"173324.5","descripcion":"NESTLE Pure Plátano Manzana","peso_unidad":"4x90g","uni_caja":4,"pvl":3.9,"dto_1":0.2,"p_neto":3.12,"dto_b2b":0.015,"p_neto_b2b":3.0615,"pvpr_2025":4.31},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 90g","ean_uc":"7613287496041","ean_uv":"07613287496058","globe":"12480646","cn":"205132.4","descripcion":"NESTLE Pure Plátan Naranja Galleta","peso_unidad":"4x90g","uni_caja":4,"pvl":3.9,"dto_1":0.2,"p_neto":3.12,"dto_b2b":0.015,"p_neto_b2b":3.0615,"pvpr_2025":4.31},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 110g","ean_uc":"7613287218797","ean_uv":"7613287218902","globe":"12554471","cn":"201865.5","descripcion":"NESTLÉ Puré Bolsita Cool Fruits","peso_unidad":"110g","uni_caja":8,"pvl":1.13,"dto_1":0.2,"p_neto":0.904,"dto_b2b":0.015,"p_neto_b2b":0.887,"pvpr_2025":1.25},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 110g","ean_uc":"7613287218704","ean_uv":"7613287218728","globe":"12554447","cn":"201864.8","descripcion":"NESTLÉ Puré Bolsita Happy Fruits","peso_unidad":"110g","uni_caja":8,"pvl":1.13,"dto_1":0.2,"p_neto":0.904,"dto_b2b":0.015,"p_neto_b2b":0.887,"pvpr_2025":1.25},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 110g","ean_uc":"7613287489210","ean_uv":"7613287489227","globe":"12579137","cn":"205207.9","descripcion":"NESTLE Pure Party Fruits Pouch","peso_unidad":"110g","uni_caja":8,"pvl":1.13,"dto_1":0.2,"p_neto":0.904,"dto_b2b":0.015,"p_neto_b2b":0.887,"pvpr_2025":1.25},{"marca":"NESTLÉ M&D","gama":"Pouches Fruta 110g","ean_uc":"8445291246140","ean_uv":"8445291246133","globe":"12585017","cn":"217759.8","descripcion":"NESTLÉ Pure Funny Fruits Pouch 110g","peso_unidad":"110g","uni_caja":8,"pvl":1.13,"dto_1":0.2,"p_neto":0.904,"dto_b2b":0.015,"p_neto_b2b":0.887,"pvpr_2025":1.25},{"marca":"NESTLÉ M&D","gama":"Tarrinas Puré 4x100g","ean_uc":"7613031501649","ean_uv":"7613031501656","globe":"12524012","cn":"201989.8","descripcion":"NESTLÉ Puré Tarrina Manzana y Plátano","peso_unidad":"4x100g","uni_caja":6,"pvl":2.84,"dto_1":0.2,"p_neto":2.272,"dto_b2b":0.015,"p_neto_b2b":2.2294,"pvpr_2025":3.14},{"marca":"NESTLÉ M&D","gama":"Tarrinas Puré 4x100g","ean_uc":"7613033814693","ean_uv":"7613033814709","globe":"12524045","cn":"201990.4","descripcion":"NESTLÉ Puré Tarrina 7 Frutas","peso_unidad":"4x100g","uni_caja":6,"pvl":2.84,"dto_1":0.2,"p_neto":2.272,"dto_b2b":0.015,"p_neto_b2b":2.2294,"pvpr_2025":3.14},{"marca":"NESTLÉ M&D","gama":"Healthy Snacking","ean_uc":"8445290554468","ean_uv":"8445290554451","globe":"12532469","cn":"212478.3","descripcion":"NESTLE Happy Puffs Maíz Natural","peso_unidad":"28g","uni_caja":7,"pvl":1.4754,"dto_1":0.2,"p_neto":1.1803,"dto_b2b":0.015,"p_neto_b2b":1.1582,"pvpr_2025":1.69},{"marca":"NESTLÉ M&D","gama":"Healthy Snacking","ean_uc":"8445290554499","ean_uv":"8445290554482","globe":"12532520","cn":"212479.0","descripcion":"NESTLE Happy Puffs Maíz Fresa","peso_unidad":"28g","uni_caja":7,"pvl":1.4754,"dto_1":0.2,"p_neto":1.1803,"dto_b2b":0.015,"p_neto_b2b":1.1582,"pvpr_2025":1.69},{"marca":"NESTLÉ M&D","gama":"Tarritos Savoury","ean_uc":"7613038917634","ean_uv":"7613038920535","globe":"12455459","cn":"209966.1","descripcion":"NESTLE Jardinera de Ternera","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Tarritos Savoury","ean_uc":"7613038918822","ean_uv":"7613038950983","globe":"12455537","cn":"209967.8","descripcion":"NESTLE Verduritas con Pavo","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Tarritos Savoury","ean_uc":"7613038918686","ean_uv":"7613038950754","globe":"12455557","cn":"209968.5","descripcion":"NESTLE Espaguetis con Pollo","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Tarritos Savoury","ean_uc":"8445290589316","ean_uv":"8445290589323","globe":"12538201","cn":"209964.7","descripcion":"NESTLE Verduras con Pescado","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Meals Jars","ean_uc":"8445290832382","ean_uv":"8445290832399","globe":"12560611","cn":"212481.3","descripcion":"NESTLE Guisantes con Ternera","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Meals Jars","ean_uc":"8445290832863","ean_uv":"8445290832870","globe":"12560934","cn":"212482.0","descripcion":"NESTLE Arroz con Tomate y Pavo","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"NESTLÉ M&D","gama":"Meals Jars","ean_uc":"8445290832917","ean_uv":"8445290832924","globe":"12560951","cn":"213266.5","descripcion":"NESTLE Arroz con pollo","peso_unidad":"190g","uni_caja":6,"pvl":1.44,"dto_1":0.2,"p_neto":1.152,"dto_b2b":0.015,"p_neto_b2b":1.1304,"pvpr_2025":1.65},{"marca":"YOGOLINO","gama":"Pouches Core","ean_uc":"7613287785398","ean_uv":"7613287829153","globe":"12565396","cn":"205209.3","descripcion":"Bolsita YOGOLINO Fresa Manzana Sin Azúcar","peso_unidad":"100g","uni_caja":8,"pvl":1.17,"dto_1":0.2,"p_neto":0.936,"dto_b2b":0.015,"p_neto_b2b":0.9184,"pvpr_2025":1.23},{"marca":"YOGOLINO","gama":"Pouches Core","ean_uc":"7613287785886","ean_uv":"7613287791818","globe":"12565406","cn":"205210.9","descripcion":"Bolsita YOGOLINO Plátano Sin Azúcar","peso_unidad":"100g","uni_caja":8,"pvl":1.17,"dto_1":0.2,"p_neto":0.936,"dto_b2b":0.015,"p_neto_b2b":0.9184,"pvpr_2025":1.23},{"marca":"YOGOLINO","gama":"Pouches Core","ean_uc":"7613287651266","ean_uv":"7613287651273","globe":"12565407","cn":"205212.3","descripcion":"Bolsita YOGOLINO Natural Sin Azúcar","peso_unidad":"100g","uni_caja":8,"pvl":1.17,"dto_1":0.2,"p_neto":0.936,"dto_b2b":0.015,"p_neto_b2b":0.9184,"pvpr_2025":1.23},{"marca":"YOGOLINO","gama":"Pouches Core","ean_uc":"8445291259867","ean_uv":"8445291259850","globe":"12565422","cn":"214179.7","descripcion":"Bolsita YOGOLINO Fresa Plátano Sin Azúcar","peso_unidad":"100g","uni_caja":8,"pvl":1.17,"dto_1":0.2,"p_neto":0.936,"dto_b2b":0.015,"p_neto_b2b":0.9184,"pvpr_2025":1.23},{"marca":"YOGOLINO","gama":"Tarrinas Core","ean_uc":"7613033968051","ean_uv":"8445290354549","globe":"12523698","cn":"166109.8","descripcion":"YOGOLINO Natural","peso_unidad":"4x100g","uni_caja":6,"pvl":2.8,"dto_1":0.2,"p_neto":2.24,"dto_b2b":0.015,"p_neto_b2b":2.198,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas Core","ean_uc":"8410100017556","ean_uv":"8445290362346","globe":"12604355","cn":"304949.8","descripcion":"YOGOLINO Fresa","peso_unidad":"4x100g","uni_caja":6,"pvl":2.8,"dto_1":0.2,"p_neto":2.24,"dto_b2b":0.015,"p_neto_b2b":2.198,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas Core","ean_uc":"7613035203112","ean_uv":"8445290354297","globe":"12604412","cn":"175999.3","descripcion":"YOGOLINO Pera","peso_unidad":"4x100g","uni_caja":6,"pvl":2.8,"dto_1":0.2,"p_neto":2.24,"dto_b2b":0.015,"p_neto_b2b":2.198,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas Core","ean_uc":"8410100017563","ean_uv":"8445290355096","globe":"12622201","cn":"304980.1","descripcion":"YOGOLINO Plátano","peso_unidad":"4x100g","uni_caja":6,"pvl":2.8,"dto_1":0.2,"p_neto":2.24,"dto_b2b":0.015,"p_neto_b2b":2.198,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas sin azúcar 4x100g","ean_uc":"7613039531853","ean_uv":"8445290355355","globe":"12523737","cn":"198957.4","descripcion":"YOGOLINO Natural sin azucar","peso_unidad":"4x100g","uni_caja":6,"pvl":2.79,"dto_1":0.2,"p_neto":2.232,"dto_b2b":0.015,"p_neto_b2b":2.1901,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas sin azúcar 4x100g","ean_uc":"7613287409430","ean_uv":"8445290355331","globe":"12523736","cn":"205208.6","descripcion":"YOGOLINO Mango sin azucar","peso_unidad":"4x100g","uni_caja":6,"pvl":2.79,"dto_1":0.2,"p_neto":2.232,"dto_b2b":0.015,"p_neto_b2b":2.1901,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas sin azúcar 4x100g","ean_uc":"7613036886536","ean_uv":"8445290355386","globe":"12523726","cn":"193198.6","descripcion":"YOGOLINO Fresa y Plátano sin azúcar","peso_unidad":"4x100g","uni_caja":6,"pvl":2.79,"dto_1":0.2,"p_neto":2.232,"dto_b2b":0.015,"p_neto_b2b":2.1901,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas sin azúcar 4x100g","ean_uc":"7613036886994","ean_uv":"8445290355317","globe":"12523725","cn":"193197.9","descripcion":"YOGOLINO Melocotón y Plátano sin azúcar","peso_unidad":"4x100g","uni_caja":6,"pvl":2.79,"dto_1":0.2,"p_neto":2.232,"dto_b2b":0.015,"p_neto_b2b":2.1901,"pvpr_2025":2.95},{"marca":"YOGOLINO","gama":"Tarrinas Postres 4x100g","ean_uc":"7613033689635","ean_uv":"8445290354105","globe":"12575739","cn":"191028.8","descripcion":"YOGOLINO Postres Natillas sabor Vanilla","peso_unidad":"4x100g","uni_caja":6,"pvl":3.09,"dto_1":0.2,"p_neto":2.472,"dto_b2b":0.015,"p_neto_b2b":2.4256,"pvpr_2025":3.45},{"marca":"YOGOLINO","gama":"Tarrinas Postres 4x100g","ean_uc":"7613287073563","ean_uv":"8445290354600","globe":"12575737","cn":"198958.1","descripcion":"YOGOLINO Postres Galleta","peso_unidad":"4x100g","uni_caja":6,"pvl":3.09,"dto_1":0.2,"p_neto":2.472,"dto_b2b":0.015,"p_neto_b2b":2.4256,"pvpr_2025":3.45},{"marca":"YOGOLINO","gama":"Milkies Cups","ean_uc":"8445290790033","ean_uv":"8445290790040","globe":"12575736","cn":"212483.7","descripcion":"NESTLE YOGOLINO Cacao","peso_unidad":"4x100g","uni_caja":6,"pvl":3.09,"dto_1":0.2,"p_neto":2.472,"dto_b2b":0.015,"p_neto_b2b":2.4256,"pvpr_2025":3.45}]};
+
+const BRAND_CLASS = {
+  'NANCARE': 'brand-NANCARE',
+  'NAN': 'brand-NAN',
+  'NAN SUPREME': 'brand-NAN',
+  'NAN OPTIPRO': 'brand-NAN',
+  'NIDINA': 'brand-NIDINA',
+  'NATIVA': 'brand-NATIVA',
+  'NATIVA CRECIMIENTO': 'brand-NATIVA',
+  'NESTLE JUNIOR': 'brand-NATIVA',
+  'GERBER PAPILLAS': 'brand-GERBER',
+  'GERBER M&D': 'brand-GERBER',
+  'NESTLÉ PAPILLAS': 'brand-NESTLE',
+  'NESTLÉ CMDs': 'brand-NESTLE',
+  'NESTLÉ CRACKERS': 'brand-NESTLE',
+  'NESTLÉ GALLETAS': 'brand-NESTLE',
+  'NESTLÉ SELECCIÓN': 'brand-NESTLE',
+  'NESTLÉ M&D': 'brand-NESTLE',
+  'YOGOLINO': 'brand-YOGOLINO',
+};
+
+const BRAND_BORDER = {
+  'NANCARE': '#ef4444',
+  'NAN': '#2563eb',
+  'NAN SUPREME': '#2563eb',
+  'NAN OPTIPRO': '#2563eb',
+  'NIDINA': '#0d9488',
+  'NATIVA': '#16a34a',
+  'NATIVA CRECIMIENTO': '#16a34a',
+  'NESTLE JUNIOR': '#16a34a',
+  'GERBER PAPILLAS': '#d97706',
+  'GERBER M&D': '#d97706',
+  'NESTLÉ PAPILLAS': '#7c3aed',
+  'NESTLÉ CMDs': '#7c3aed',
+  'NESTLÉ CRACKERS': '#7c3aed',
+  'NESTLÉ GALLETAS': '#7c3aed',
+  'NESTLÉ SELECCIÓN': '#7c3aed',
+  'NESTLÉ M&D': '#7c3aed',
+  'YOGOLINO': '#db2777',
+};
+
+function fmt(n) {
+  if (n == null) return '—';
+  return Number(n).toFixed(2).replace('.', ',') + ' €';
+}
+function fmtPct(n) {
+  if (n == null) return '—';
+  return (n * 100).toFixed(1).replace('.', ',') + '%';
+}
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function brandClass(marca) {
+  return BRAND_CLASS[marca] || 'brand-NESTLE';
+}
+
+function renderCard(p, query) {
+  const bc = brandClass(p.marca);
+  const borderColor = BRAND_BORDER[p.marca] || '#2563eb';
+  const cnHL = highlight(p.cn, query);
+  const isNew = p.descripcion.includes('NUEVO');
+
+  return `
+  <div class="card" style="border-left-color:${borderColor}">
+    <div class="card-header">
+      <div class="card-title-group">
+        <div class="card-marca ${bc}">${p.marca}${isNew ? ' <span style="font-size:9px;opacity:.7">NEW</span>' : ''}</div>
+        <div class="card-desc">${p.descripcion.replace('NUEVO','').trim()}</div>
+        <div class="card-gama">${p.gama} · ${p.peso_unidad} · Caja: ${p.uni_caja} ud.</div>
+      </div>
+      <div class="card-pvpr">
+        <div class="pvpr-label">PVPR</div>
+        <div class="pvpr-value">${Number(p.pvpr_2025).toFixed(2).replace('.',',')} <span>€</span></div>
+      </div>
+    </div>
+
+    <div class="prices-row">
+      <div class="price-cell price-pvl">
+        <div class="price-cell-label">PVL</div>
+        <div class="price-cell-value">${fmt(p.pvl)}</div>
+        <div class="price-cell-note">Precio venta laboratorio</div>
+      </div>
+      <div class="price-cell price-neto">
+        <div class="price-cell-label">P. Neto <span class="dto-badge">-${fmtPct(p.dto_1)}</span></div>
+        <div class="price-cell-value">${fmt(p.p_neto)}</div>
+        <div class="price-cell-note">Pedido directo</div>
+      </div>
+      <div class="price-cell price-b2b">
+        <div class="price-cell-label">P. Neto B2B <span class="dto-badge">-${fmtPct(p.dto_b2b)}</span></div>
+        <div class="price-cell-value">${fmt(p.p_neto_b2b)}</div>
+        <div class="price-cell-note">Pedido web</div>
+      </div>
+    </div>
+
+    <div class="card-details">
+      <div class="detail-cell">
+        <div class="detail-label">C.N.</div>
+        <div class="detail-value">${cnHL}</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">Globe</div>
+        <div class="detail-value">${p.globe}</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">EAN UC</div>
+        <div class="detail-value">${p.ean_uc}</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">EAN UV</div>
+        <div class="detail-value">${p.ean_uv}</div>
+      </div>
+    </div>
+    <button class="btn-select" onclick="selectProduct('${p.cn}', this)">
+      ⚡ Calcular Transfer
+    </button>
+  </div>`;
+}
+
+const input     = document.getElementById('searchInput');
+const clearB    = document.getElementById('clearBtn');
+const results   = document.getElementById('results');
+const meta      = document.getElementById('meta');
+const filterRow = document.getElementById('filterRow');
+const searchLabel = document.getElementById('searchLabel');
+
+const FIELD_LABELS = {
+  cn:          { label: 'Código Nacional', icon: '🔢', hint: 'Ej: 198297.1' },
+  descripcion: { label: 'Descripción',     icon: '📦', hint: 'Ej: NAN CONFORT' },
+  marca:       { label: 'Marca',           icon: '🏷️', hint: 'Ej: GERBER, NAN, YOGOLINO' },
+  gama:        { label: 'Gama',            icon: '📂', hint: 'Ej: Pouches, Papillas 475g' },
+  ean_uc:      { label: 'EAN UC',          icon: '📊', hint: 'Ej: 8445290663689' },
+  globe:       { label: 'Globe',           icon: '🌐', hint: 'Ej: 12550958' },
+};
+
+let activeField = 'cn';
+
+function setField(field) {
+  activeField = field;
+  const cfg = FIELD_LABELS[field];
+  searchLabel.textContent = 'Buscar por ' + cfg.label;
+  input.placeholder = cfg.hint;
+  filterRow.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.field === field);
+  });
+  if (input.value) search(input.value);
+  else showInitialState();
+}
+
+filterRow.addEventListener('click', e => {
+  const chip = e.target.closest('.filter-chip');
+  if (chip) { setField(chip.dataset.field); input.focus(); }
+});
+
+function showState(icon, title, text) {
+  results.innerHTML = `
+    <div class="state">
+      <div class="state-icon">${icon}</div>
+      <h3>${title}</h3>
+      <p>${text}</p>
+    </div>`;
+  meta.innerHTML = '';
+}
+
+function showInitialState() {
+  const cfg = FIELD_LABELS[activeField];
+  showState(cfg.icon, 'Busca por ' + cfg.label, 'Escribe en el campo de búsqueda. Puedes usar texto parcial.');
+}
+
+function search(raw) {
+  const q = raw.trim().toLowerCase();
+  clearB.classList.toggle('visible', q.length > 0);
+
+  if (!q) { showInitialState(); return; }
+
+  const matches = DATA.productos.filter(p => {
+    const val = String(p[activeField] ?? '').toLowerCase();
+    return val.includes(q);
+  });
+
+  if (matches.length === 0) {
+    const cfg = FIELD_LABELS[activeField];
+    showState('🤷', 'Sin resultados', `No hay productos que coincidan con <strong style="color:#2563eb">${raw}</strong> en ${cfg.label}.`);
+    return;
+  }
+
+  const cfg = FIELD_LABELS[activeField];
+  meta.innerHTML = `<strong>${matches.length}</strong> resultado${matches.length !== 1 ? 's' : ''} en <strong>${cfg.label}</strong> para "<strong>${raw}</strong>"`;
+  results.innerHTML = matches.map(p => renderCard(p, raw)).join('');
+}
+
+input.addEventListener('input', e => search(e.target.value));
+clearB.addEventListener('click', () => {
+  input.value = '';
+  input.focus();
+  showInitialState();
+});
+
+// Initial state
+showInitialState();
+
+// ═══════════════════════════════════════════
+//  CALCULADORA TRANSFERENCIA
+// ═══════════════════════════════════════════
+
+let calcProduct = null;
+let calcPromo   = 'unidades';
+let calcQty     = 1;
+
+const calcPanel     = document.getElementById('calcPanel');
+const calcClose     = document.getElementById('calcClose');
+const calcName      = document.getElementById('calcName');
+const calcMeta      = document.getElementById('calcMeta');
+const calcPvlPill   = document.getElementById('calcPvlPill');
+const qtyInput      = document.getElementById('qtyInput');
+const qtyTier       = document.getElementById('qtyTier');
+const calcBreakdown = document.getElementById('calcBreakdown');
+const calcTotalEl   = document.getElementById('calcTotal');
+const calcPromoNote = document.getElementById('calcPromoNote');
+const mainLayout    = document.getElementById('mainLayout');
+
+function selectProduct(cn, btn) {
+  document.querySelectorAll('.btn-select').forEach(b => {
+    b.classList.remove('selected');
+    b.textContent = '\u26a1 Calcular Transfer';
+  });
+  calcProduct = DATA.productos.find(function(p){ return String(p.cn) === String(cn); });
+  if (!calcProduct) return;
+
+  btn.classList.add('selected');
+  btn.textContent = '\u2713 Seleccionado';
+
+  calcName.textContent     = calcProduct.descripcion.replace('NUEVO','').trim();
+  calcMeta.textContent     = calcProduct.marca + ' \u00b7 ' + calcProduct.gama + ' \u00b7 ' + calcProduct.peso_unidad;
+  calcPvlPill.textContent  = fmt(calcProduct.pvl);
+
+  calcPanel.classList.add('visible');
+  mainLayout.style.justifyContent = 'flex-start';
+
+  calcQty = 1;
+  qtyInput.value = 1;
+
+  // Reset promo tabs to Unidades
+  document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.calc-tab[data-promo="unidades"]').classList.add('active');
+  calcPromo = 'unidades';
+
+  updateCalc();
+  setTimeout(function(){ calcPanel.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+}
+
+calcClose.addEventListener('click', function() {
+  calcPanel.classList.remove('visible');
+  mainLayout.style.justifyContent = '';
+  document.querySelectorAll('.btn-select').forEach(function(b) {
+    b.classList.remove('selected');
+    b.textContent = '\u26a1 Calcular Transfer';
+  });
+  calcProduct = null;
+});
+
+document.querySelectorAll('.calc-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.calc-tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    calcPromo = tab.dataset.promo;
+    updateCalc();
+  });
+});
+
+document.getElementById('qtyMinus').addEventListener('click', function() {
+  if (calcQty > 1) { calcQty--; qtyInput.value = calcQty; updateCalc(); }
+});
+document.getElementById('qtyPlus').addEventListener('click', function() {
+  calcQty++; qtyInput.value = calcQty; updateCalc();
+});
+qtyInput.addEventListener('input', function() {
+  calcQty = Math.max(1, parseInt(qtyInput.value) || 1);
+  qtyInput.value = calcQty;
+  updateCalc();
+});
+
+function getDtoRate(unitsToPay) {
+  return unitsToPay <= 6 ? 0.19 : 0.215;
+}
+
+var dtoToggleEl  = document.getElementById('dtoToggle');
+var toggleWrap   = document.getElementById('toggleWrap');
+var toggleHint   = document.getElementById('toggleHint');
+
+dtoToggleEl.addEventListener('change', updateCalc);
+
+function updateCalc() {
+  if (!calcProduct) return;
+  var pvl          = calcProduct.pvl;
+  var qty          = calcQty;
+  var useDtoUnit   = dtoToggleEl.checked;
+  var unitsToPay, unitsReceived, total;
+  var promoPct = 0, unitPct = 0, dtoRate = 0;
+  var rows = [], promoNote = '', tierLabel = '';
+
+  // ── Show/hide toggle ──────────────────────────────────────────────────────
+  toggleWrap.classList.toggle('visible', calcPromo === '2x1' || calcPromo === '3x2');
+
+  if (calcPromo === 'unidades') {
+    // ── UNIDADES ─────────────────────────────────────────────────────────────
+    unitsToPay    = qty;
+    unitsReceived = qty;
+    dtoRate       = getDtoRate(unitsToPay);
+    total         = qty * pvl * (1 - dtoRate);
+    tierLabel     = unitsToPay <= 6
+      ? 'Tramo 1\u20136 ud. \u2192 <strong>DTO ' + (dtoRate*100).toFixed(1).replace('.',',') + '% sobre PVL</strong>'
+      : 'Tramo +6 ud. \u2192 <strong>DTO ' + (dtoRate*100).toFixed(1).replace('.',',') + '% sobre PVL</strong>';
+
+    toggleHint.textContent = '19% o 21,5% según uds. facturadas';
+    rows = [
+      { label: 'Unidades facturadas',    value: qty + ' ud.',                  cls: '' },
+      { label: 'PVL unitario',           value: fmt(pvl),                      cls: 'amber' },
+      { label: 'Dto. sobre PVL',         value: '-' + (dtoRate*100).toFixed(1).replace('.',',') + '%', cls: 'purple' },
+      { label: 'Precio neto / ud.',      value: fmt(pvl*(1-dtoRate)),          cls: 'green' },
+    ];
+    renderTotal(pvl, qty, total, [{pct: dtoRate, label:'Dto. unitario', cls:'unit'}]);
+
+  } else if (calcPromo === '2x1') {
+    // ── 2×1 ──────────────────────────────────────────────────────────────────
+    // Por cada 2 unidades recibidas se factura 1 al PVL
+    var groups2   = Math.floor(qty / 2);
+    var rem2      = qty % 2;
+    unitsToPay    = groups2 + rem2;      // 1 por cada par + sobrantes
+    unitsReceived = qty;
+    promoPct      = 1 - (unitsToPay / unitsReceived); // dto efectivo promo
+
+    if (useDtoUnit) {
+      dtoRate = getDtoRate(unitsToPay);
+      total   = unitsToPay * pvl * (1 - dtoRate);
+    } else {
+      dtoRate = 0;
+      total   = unitsToPay * pvl;
+    }
+
+    var effTotal2 = 1 - total / (qty * pvl);
+
+    promoNote = '<strong>Promo 2\u00d71:</strong> Por cada 2 ud. se factura 1 al PVL'
+              + (useDtoUnit ? ' con dto. unitario adicional' : '')
+              + '. Con ' + qty + ' ud. \u2192 se facturan <strong>' + unitsToPay + ' ud.</strong>';
+
+    if (useDtoUnit) {
+      toggleHint.textContent = unitsToPay <= 6
+        ? 'Tramo \u22646 ud. facturadas \u2192 19% dto.'
+        : 'Tramo >6 ud. facturadas \u2192 21,5% dto.';
+      tierLabel = 'Dto. 2\u00d71: ' + (promoPct*100).toFixed(1).replace('.',',') + '% &nbsp;+&nbsp; Dto. unitario: '
+                + (dtoRate*100).toFixed(1).replace('.',',') + '% &nbsp;\u2192 <strong>Total efectivo: '
+                + (effTotal2*100).toFixed(1).replace('.',',') + '%</strong>';
+    } else {
+      toggleHint.textContent = '19% o 21,5% seg\u00fan uds. facturadas';
+      tierLabel = 'Dto. promo 2\u00d71 efectivo: <strong>'
+                + (promoPct*100).toFixed(1).replace('.',',') + '%</strong>';
+    }
+
+    rows = [
+      { label: 'Unidades pedidas',       value: qty + ' ud.',                  cls: '' },
+      { label: 'Unidades facturadas',    value: unitsToPay + ' ud.',           cls: 'green' },
+      { label: 'PVL unitario',           value: fmt(pvl),                      cls: 'amber' },
+      { label: 'Dto. promo 2\u00d71',   value: '-' + (promoPct*100).toFixed(1).replace('.',',') + '%', cls: 'purple' },
+    ];
+    if (useDtoUnit) {
+      rows.push({ label: 'Dto. unitario adicional', value: '-' + (dtoRate*100).toFixed(1).replace('.',',') + '%', cls: 'purple' });
+    }
+    rows.push({ label: 'Precio efectivo / ud.', value: fmt(total/qty), cls: 'green' });
+
+    var pills2 = [{pct: promoPct, label:'Dto. 2\u00d71', cls:'promo'}];
+    if (useDtoUnit) pills2.push({pct: dtoRate, label:'Dto. unit.', cls:'unit'});
+    renderTotal(pvl, qty, total, pills2);
+
+  } else {
+    // ── 3×2 ──────────────────────────────────────────────────────────────────
+    // Por cada 3 unidades recibidas se facturan 2 al PVL
+    var groups3   = Math.floor(qty / 3);
+    var rem3      = qty % 3;
+    unitsToPay    = groups3 * 2 + rem3;
+    unitsReceived = qty;
+    promoPct      = 1 - (unitsToPay / unitsReceived); // dto por promo (0.333... para múltiplos de 3)
+
+    if (useDtoUnit) {
+      // Aplicar ADEMÁS el dto unitario sobre las unidades facturadas
+      dtoRate = getDtoRate(unitsToPay);
+      total   = unitsToPay * pvl * (1 - dtoRate);
+    } else {
+      dtoRate = 0;
+      total   = unitsToPay * pvl;
+    }
+
+    // Dto total efectivo = 1 - (total / (qty * pvl))
+    var effTotal = 1 - total / (qty * pvl);
+
+    promoNote = '<strong>Promo 3\u00d72:</strong> Por cada 3 ud. se facturan 2 al PVL'
+              + (useDtoUnit ? ' con dto. unitario adicional' : '')
+              + '. Con ' + qty + ' ud. \u2192 se facturan <strong>' + unitsToPay + ' ud.</strong>';
+
+    if (useDtoUnit) {
+      toggleHint.textContent = unitsToPay <= 6
+        ? 'Tramo \u22646 ud. facturadas \u2192 19% dto.'
+        : 'Tramo >6 ud. facturadas \u2192 21,5% dto.';
+      tierLabel = 'Dto. 3\u00d72: ' + (promoPct*100).toFixed(1).replace('.',',') + '% &nbsp;+&nbsp; Dto. unitario: '
+                + (dtoRate*100).toFixed(1).replace('.',',') + '% &nbsp;\u2192 <strong>Total efectivo: '
+                + (effTotal*100).toFixed(1).replace('.',',') + '%</strong>';
+    } else {
+      toggleHint.textContent = '19% o 21,5% seg\u00fan uds. facturadas';
+      tierLabel = 'Dto. promo 3\u00d72 efectivo: <strong>'
+                + (promoPct*100).toFixed(1).replace('.',',') + '%</strong>';
+    }
+
+    rows = [
+      { label: 'Unidades pedidas',       value: qty + ' ud.',                  cls: '' },
+      { label: 'Unidades facturadas',    value: unitsToPay + ' ud.',           cls: 'green' },
+      { label: 'PVL unitario',           value: fmt(pvl),                      cls: 'amber' },
+      { label: 'Dto. promo 3\u00d72',   value: '-' + (promoPct*100).toFixed(1).replace('.',',') + '%', cls: 'purple' },
+    ];
+    if (useDtoUnit) {
+      rows.push({ label: 'Dto. unitario adicional', value: '-' + (dtoRate*100).toFixed(1).replace('.',',') + '%', cls: 'purple' });
+    }
+    rows.push({ label: 'Precio efectivo / ud.', value: fmt(total/qty), cls: 'green' });
+
+    var pills = [{pct: promoPct, label:'Dto. 3\u00d72', cls:'promo'}];
+    if (useDtoUnit) pills.push({pct: dtoRate, label:'Dto. unit.', cls:'unit'});
+    renderTotal(pvl, qty, total, pills);
+  }
+
+  qtyTier.innerHTML = tierLabel;
+
+  if (promoNote) {
+    calcPromoNote.style.display = 'block';
+    calcPromoNote.innerHTML = promoNote;
+  } else {
+    calcPromoNote.style.display = 'none';
+  }
+
+  calcBreakdown.innerHTML = rows.map(function(r) {
+    return '<div class="calc-row"><span class="calc-row-label">' + r.label + '</span>'
+         + '<span class="calc-row-value ' + r.cls + '">' + r.value + '</span></div>';
+  }).join('');
+}
+
+function renderTotal(pvl, qty, total, pills) {
+  var saving   = (pvl * qty) - total;
+  var effDto   = saving / (pvl * qty);
+  var pillsHtml = pills.map(function(p) {
+    return '<span class="dto-pill ' + p.cls + '">' + p.label + ' \u2212'
+         + (p.pct*100).toFixed(1).replace('.',',') + '%</span>';
+  }).join('');
+
+  calcTotalEl.innerHTML =
+    '<div class="calc-total-row"><span class="calc-total-label">Total pedido</span></div>' +
+    '<div class="calc-total-amount">' + fmt(total) + '</div>' +
+    '<div class="dto-stack">' + pillsHtml +
+    '<span class="dto-pill total">\u2261 \u2212' + (effDto*100).toFixed(1).replace('.',',') + '% efectivo</span></div>' +
+    '<div class="calc-saving" style="margin-top:8px">Ahorro vs PVL &nbsp;\u2192&nbsp; <strong>' + fmt(saving) + '</strong></div>';
+}
+
+</script>
+</body>
+</html>
